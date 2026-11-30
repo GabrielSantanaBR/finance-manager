@@ -1,6 +1,6 @@
 # Dobra · Caderno de caixa
 
-Demonstração de controle financeiro da MATRIZ para uma papelaria fictícia. A visão geral reúne saldo, entradas, saídas e contas em aberto. O extrato permite explorar três meses e filtrar recebimentos e pagamentos.
+Demonstração de controle financeiro da MATRIZ para uma papelaria fictícia. A visão geral reúne saldo, entradas, saídas e contas em aberto. O visitante pode enviar lançamentos para revisão, aprovar ou recusar pedidos e registrar pagamentos. O extrato reúne três meses, filtros, resumo por categoria e download em CSV. As simulações ficam na aba e podem ser reiniciadas pelo rodapé.
 
 ![Visão geral do Caderno de caixa da Dobra](docs/capa-dobra.jpg)
 

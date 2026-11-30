@@ -50,9 +50,9 @@ const aberturaInicial = 285000;
 function movimentoDoMes(mes) {
   return mes.movimentos.reduce((soma, item) => soma + item[3], 0);
 }
-function caixa(indice) {
-  const mes = meses[indice];
-  const abertura = meses.slice(0, indice).reduce((soma, anterior) => soma + movimentoDoMes(anterior), aberturaInicial);
+function caixa(indice, periodos = meses) {
+  const mes = periodos[indice];
+  const abertura = periodos.slice(0, indice).reduce((soma, anterior) => soma + movimentoDoMes(anterior), aberturaInicial);
   const entradas = mes.movimentos.reduce((soma, item) => soma + Math.max(0, item[3]), 0);
   const saidas = entradas - movimentoDoMes(mes);
   const aPagar = mes.contas.reduce((soma, item) => soma + item[3], 0);

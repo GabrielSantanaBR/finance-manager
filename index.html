@@ -144,20 +144,102 @@ footer { margin-top: 3.5rem; padding-block: 1.25rem; border-top: 1px solid var(-
   .ticket,.balance { padding: 1.05rem }
   .totals { gap: 1.4rem }
 }
+
+.actions,.confirm-actions,.slip-tools,.dialog-top { display:flex; align-items:center; gap:.7rem }
+.actions { flex-wrap:wrap }
+.actions .period { margin:0 }
+.primary,.secondary { border:1px solid transparent; border-radius:4px; padding:.66rem .95rem; line-height:1.4; font-size:.94rem; font-weight:600 }
+.primary { background:var(--wine); color:white }
+.primary:hover { background:#663650 }
+.secondary { border-color:#bbafa8; background:transparent }
+.secondary:hover { background:#eee6dd }
+.primary span { color:var(--peach) }
+#pending-nav:not(:empty) { font: .75rem var(--mono); background:#f4dac6; padding:.15rem .35rem; border-radius:3px }
+nav a { display:flex; align-items:center; gap:.35rem }
+#feedback { padding:.75rem 1rem; background:#f2e3cf; border-left:3px solid #b26840; margin:0 0 1.2rem; color:var(--wine) }
+button.text-link { border:none; background:none; text-decoration:underline }
+dialog { color:var(--ink); background:#fffcf5; padding:clamp(1.2rem,3vw,2rem); width:min(450px,92%); border:1px solid var(--edge); border-top:4px solid #ca7347; border-radius:4px; max-height:88dvh; overflow:auto }
+dialog::backdrop { background:#29192391 }
+.dialog-top { justify-content:space-between; margin-bottom:.75rem }
+.dialog-top .eyebrow { margin:0 }
+.dialog-top button { border:0; background:none; font-size:1.6rem; line-height:1; padding:.2rem .45rem }
+.helper { color:var(--muted); margin:.5rem 0 1.1rem }
+dialog label { display:grid; gap:.35rem; font-size:.9rem; font-weight:600; margin: .8rem 0 }
+dialog input:not([type=radio]),dialog select { width:100%; min-width:0; border:1px solid #b8aaa5; border-radius:3px; padding:.65rem .7rem; background:white; color:var(--ink); font:1rem var(--sans) }
+dialog select { appearance:auto }
+.form-pair { display:grid; grid-template-columns:.9fr 1.1fr; gap:.65rem }
+.form-pair label { margin:0; min-width:0 }
+.type-choice { border:0; display:flex; gap:.35rem; margin:0; padding:0 }
+.type-choice label { display:flex; align-items:center; padding:.5rem .8rem; background:#f1eae1; border-radius:3px; margin:0; cursor:pointer }
+.type-choice input { accent-color:var(--wine) }
+.error { color:#943822; font-size:.9rem; margin:.7rem 0 }
+.confirm-actions { justify-content:flex-end; margin-top:1.3rem }
+.queue-layout { display:grid; grid-template-columns:minmax(200px,.85fr) minmax(0,2fr); gap:clamp(1.2rem,4vw,3.5rem) }
+.queue-note { align-self:start; background:#f1d8bd; border-left:5px solid #bd744c; padding:1.6rem; color:var(--wine) }
+.queue-note .eyebrow { color:inherit }
+.queue-total { font:2.45rem/1.1 var(--serif); letter-spacing:-.05em; margin:.7rem 0 .3rem }
+#queue { display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr)) }
+.slip { background:#fffcf5; border:1px solid #e4dacf; border-radius:4px; padding:1.2rem; display:flex; flex-direction:column }
+.slip-top,.history-line { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.5rem; font-size:.85rem; color:var(--muted) }
+.slip h3 { font:1.55rem/1.18 var(--serif); letter-spacing:-.04em; margin:1.1rem 0 .45rem; overflow-wrap:anywhere }
+.slip-value { font-variant-numeric:tabular-nums; margin:0 0 1.4rem }
+.slip-tools { margin-top:auto }
+.pay { grid-column:2 / -1; justify-self:start; font-size:.85rem; padding:.42rem .7rem }
+#decisions,#report { margin:1.4rem 0; background:#f0eae0; padding:.9rem 1.1rem; border-radius:3px }
+summary { cursor:pointer; color:var(--wine); font-weight:600 }
+.history-line { padding:.65rem 0; color:var(--ink) }
+.report-grid { display:grid; grid-template-columns:1fr 1fr; gap:2.2rem; margin-top:1.3rem }
+.report-grid h2 { font-size:1.55rem }
+.report-grid dl { margin:.7rem 0 }
+.report-grid dl div,#breakdown li { padding:.3rem 0; display:flex; justify-content:space-between; gap:.4rem }
+.report-grid dd { font-variant-numeric:tabular-nums }
+.report-grid dl div:last-child { border-top:1px solid var(--edge); padding-top:.6rem; font-weight:600 }
+#breakdown { padding:0; margin:.7rem 0; list-style:none }
+#breakdown li { flex-wrap:wrap; font-size:.9rem }
+#breakdown progress { width:100%; height:5px; appearance:none; border:0; background:#e0d6cb; color:#955f72 }
+progress::-webkit-progress-bar { background:#e0d6cb }
+progress::-webkit-progress-value { background:#955f72 }
+progress::-moz-progress-bar { background:#955f72 }
+.desc,.bill-name,.history-line { overflow-wrap:anywhere }
+@media(max-width:850px) {
+ .bar { column-gap:1.15rem }
+ nav { gap:.95rem }
+ .heading { flex-wrap:wrap }
+}
+@media(max-width:720px) {
+ nav { justify-content:space-between; gap:.25rem }
+ nav a { font-size:.85rem }
+ .queue-layout,.report-grid { grid-template-columns:1fr; gap:1rem }
+ footer { align-items:center }
+ .actions { gap:.45rem }
+ .slip-tools button,.pay { min-height:42px }
+}
+@media(max-width:370px) {
+ nav a { font-size:.8rem }
+ .amount { font-size:clamp(1.8rem,10vw,2.5rem) }
+ .form-pair { grid-template-columns:1fr }
+}
+.balance-head > div:first-child { min-width:0; flex:1 }
+.balance-head { container-type:inline-size }
+@container(max-width:480px) {
+  .amount { font-size:clamp(1.65rem,9.8cqw,2.8rem) }
+  .fold { width:18%; max-width:83px }
+}
 </style>
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <header><div class="wrap bar">
   <div class="brand"><svg viewBox="0 0 42 42" aria-hidden="true"><path fill="#46253f" d="M1 33 14 5l4 28zM18 33 31 5l5 28z"/><path fill="#cf6137" d="m14 5 9 20-5 8zM31 5l10 23-5 5z"/></svg><strong>dobra</strong></div>
-  <nav aria-label="Painéis"><a href="#visao">Visão geral</a><a href="#extrato">Extrato</a><a href="#vencimentos">Vencimentos</a></nav>
+  <nav aria-label="Painéis"><a href="#visao">Visão geral</a><a href="#extrato">Extrato</a><a href="#vencimentos">Vencimentos</a><a href="#aprovacoes">Aprovações <span id="pending-nav"></span></a></nav>
   <p class="credit"><i></i> Demo <b>MATRIZ</b></p>
 </div></header>
 <main id="conteudo" class="wrap" tabindex="-1">
   <div class="heading">
     <div><p class="eyebrow">DOBRA &nbsp;/&nbsp; OFICINA DE PAPEL</p><h1 id="title">Caderno de caixa</h1></div>
-    <label class="period"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v5m8-5v5"/></svg><span class="sr">Mês de referência</span><select id="period"><option value="0">Setembro 2026</option><option value="1">Outubro 2026</option><option value="2" selected>Novembro 2026</option></select></label>
+    <div class="actions"><label class="period"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v5m8-5v5"/></svg><span class="sr">Mês de referência</span><select id="period"><option value="0">Setembro 2026</option><option value="1">Outubro 2026</option><option value="2" selected>Novembro 2026</option></select></label><button id="novo" class="primary"><span aria-hidden="true">＋</span> Lançamento</button></div>
   </div>
+  <p id="feedback" role="status" hidden></p>
   <section id="visao" aria-label="Visão geral">
     <div class="spread">
       <article class="balance">
@@ -168,17 +250,37 @@ footer { margin-top: 3.5rem; padding-block: 1.25rem; border-top: 1px solid var(-
       <aside class="ticket"><div class="ticket-tab" aria-hidden="true"></div>
         <div class="ticket-head"><h2>Contas a pagar</h2><span id="count" class="count"></span></div>
         <div id="bills"></div>
-        <div class="stub"><span>Total em aberto</span><strong id="payable"></strong></div>
+        <div class="stub"><a class="text-link" href="#vencimentos">Total em aberto</a><strong id="payable"></strong></div>
       </aside>
     </div>
     <section class="movements"><div class="section-head"><h2>Últimos movimentos</h2><a class="text-link" href="#extrato">Ver extrato</a></div><div id="recent"></div></section>
   </section>
-  <section id="extrato" hidden aria-label="Extrato do mês"><div class="section-head"><div class="filters" aria-label="Filtrar movimentos"><button data-filter="todos">Todos</button><button data-filter="entradas">Entradas</button><button data-filter="saidas">Saídas</button></div><span class="meta" id="rows"></span></div><div id="ledger"></div></section>
+  <section id="extrato" hidden aria-label="Extrato do mês"><div class="section-head"><div class="filters" aria-label="Filtrar movimentos"><button data-filter="todos">Todos</button><button data-filter="entradas">Entradas</button><button data-filter="saidas">Saídas</button></div><span class="meta" id="rows"></span></div><div id="ledger"></div>
+    <details id="report"><summary>Resumo financeiro do mês</summary><div class="report-grid"><div><h2>Conferência do caixa</h2><dl id="reconcile"></dl></div><div><h2>Despesas por categoria</h2><ul id="breakdown"></ul></div></div></details>
+    <button id="export" class="secondary">Baixar extrato em CSV</button>
+  </section>
   <section id="vencimentos" hidden aria-label="Contas a vencer"><div class="due-layout"><div class="due-summary"><p class="over">Total em aberto</p><strong id="due-total"></strong><p id="due-date"></p></div><div id="due-details"></div></div></section>
+  <section id="aprovacoes" hidden aria-label="Aprovações do mês">
+    <div class="queue-layout"><div class="queue-note"><p class="eyebrow">MESA DE REVISÃO</p><h2>Aguardando análise</h2><p class="queue-total" id="review-total"></p><p id="review-count"></p></div>
+    <div><div id="queue"></div><details id="decisions"><summary>Histórico das decisões</summary><div id="history"></div></details></div></div>
+  </section>
   <p id="announcement" class="sr" role="status"></p>
   <noscript>Ative o JavaScript para explorar os meses e as movimentações desta demonstração.</noscript>
 </main>
-<footer class="wrap"><span>Dobra · Oficina de papel</span><span>Demonstração MATRIZ com dados fictícios</span></footer>
+<footer class="wrap"><span>Dobra · Oficina de papel</span><span>Dados fictícios · Simulação nesta aba</span><button class="text-link" id="reset">Reiniciar demo</button></footer>
+<dialog id="editor" aria-labelledby="editor-title"><form id="entry-form">
+  <div class="dialog-top"><p class="eyebrow">CADERNO DE CAIXA</p><button type="button" class="dismiss" aria-label="Fechar">×</button></div>
+  <h2 id="editor-title">Novo lançamento</h2><p class="helper">Envie para revisão em <span id="entry-month"></span>.</p>
+  <fieldset class="type-choice"><legend class="sr">Tipo de lançamento</legend>
+    <label><input type="radio" name="tipo" value="despesa" checked> Despesa</label>
+    <label><input type="radio" name="tipo" value="entrada"> Entrada</label></fieldset>
+  <label>Descrição<input name="descricao" required maxlength="65" placeholder="Ex.: compra de papel pólen"></label>
+  <div class="form-pair"><label>Valor (R$)<input name="valor" required inputmode="decimal" placeholder="0,00" maxlength="12"></label>
+  <label><span id="date-label">Vencimento</span><input type="date" required name="data"></label></div>
+  <label>Categoria<select name="categoria"></select></label>
+  <p class="error" id="entry-error" role="alert"></p><button class="primary" type="submit">Enviar para aprovação</button>
+</form></dialog>
+<dialog id="confirm" aria-labelledby="confirm-title"><form id="confirm-form"><div class="dialog-top"><p class="eyebrow">SIMULAÇÃO DOBRA</p><button type="button" class="dismiss" aria-label="Fechar">×</button></div><h2 id="confirm-title"></h2><p class="helper" id="confirm-message"></p><label id="payment-field">Data do pagamento<input name="pagamento" type="date"></label><div class="confirm-actions"><button class="secondary dismiss" type="button">Cancelar</button><button type="submit" id="confirm-ok" class="primary"></button></div></form></dialog>
 <script>// Valores fictícios em centavos. Cada mês começa com o fechamento do anterior.
 const meses = [
   {
@@ -231,27 +333,109 @@ const aberturaInicial = 285000;
 function movimentoDoMes(mes) {
   return mes.movimentos.reduce((soma, item) => soma + item[3], 0);
 }
-function caixa(indice) {
-  const mes = meses[indice];
-  const abertura = meses.slice(0, indice).reduce((soma, anterior) => soma + movimentoDoMes(anterior), aberturaInicial);
+function caixa(indice, periodos = meses) {
+  const mes = periodos[indice];
+  const abertura = periodos.slice(0, indice).reduce((soma, anterior) => soma + movimentoDoMes(anterior), aberturaInicial);
   const entradas = mes.movimentos.reduce((soma, item) => soma + Math.max(0, item[3]), 0);
   const saidas = entradas - movimentoDoMes(mes);
   const aPagar = mes.contas.reduce((soma, item) => soma + item[3], 0);
   return { abertura, entradas, saidas, saldo: abertura + entradas - saidas, aPagar };
 }
 </script>
+<script>// Somente operações fictícias da aba. O extrato original segue como base imutável.
+const categorias = {
+  entrada: ['Papelaria', 'Encomendas', 'Oficinas'],
+  despesa: ['Insumos', 'Produção', 'Estrutura', 'Logística']
+};
+const chaveDaSessao = 'dobra.operacoes.v1';
+
+function fichasIniciais() {
+  const contas = meses[2].contas.map(([data, nome, detalhe, valor], i) => ({
+    id: 'conta-' + i, indice: 2, tipo: 'despesa', nome, detalhe,
+    categoria: ['Insumos', 'Produção', 'Estrutura'][i], data, valor, estado: 'aberta'
+  }));
+  return contas.concat([
+    { id: 'revisao-1', indice: 2, tipo: 'despesa', nome: 'Matriz de gravura', detalhe: 'Ateliê Limo', categoria: 'Produção', data: 28, valor: 48500, estado: 'pendente' },
+    { id: 'revisao-2', indice: 2, tipo: 'entrada', nome: 'Oficina de papel marmorizado', detalhe: 'Turma de novembro', categoria: 'Oficinas', data: 24, valor: 84000, estado: 'pendente' }
+  ]);
+}
+
+function fichaValida(f) {
+  if (!f || !Number.isInteger(f.indice) || !meses[f.indice]) return false;
+  const diaValido = d => Number.isInteger(d) && d >= 1 && d <= meses[f.indice].dias;
+  return typeof f.id === 'string' && /^[a-zA-Z0-9-]{1,60}$/.test(f.id)
+    && typeof f.nome === 'string' && f.nome.length > 0 && f.nome.length <= 65
+    && typeof f.detalhe === 'string' && f.detalhe.length <= 100
+    && Object.hasOwn(categorias, f.tipo) && categorias[f.tipo].includes(f.categoria)
+    && diaValido(f.data) && Number.isSafeInteger(f.valor) && f.valor > 0 && f.valor <= 99999999
+    && ['pendente','aberta','recusada','realizada'].includes(f.estado)
+    && (f.estado !== 'aberta' || f.tipo === 'despesa')
+    && (f.estado !== 'realizada' || diaValido(f.efetivado));
+}
+
+function carregarFichas() {
+  try {
+    const salvas = JSON.parse(sessionStorage.getItem(chaveDaSessao));
+    if (Array.isArray(salvas) && salvas.every(fichaValida) && new Set(salvas.map(f => f.id)).size === salvas.length) return salvas;
+  } catch { /* A simulação também funciona em memória. */ }
+  return fichasIniciais();
+}
+
+function mudarEstado(fichas, id, acao, diaPago) {
+  const ficha = fichas.find(item => item.id === id);
+  if (!ficha) return false;
+  if (acao === 'pagar' && ficha.estado === 'aberta') {
+    if (!Number.isInteger(diaPago) || diaPago < 1 || diaPago > meses[ficha.indice].dias) return false;
+    ficha.efetivado = diaPago;
+    ficha.estado = 'realizada';
+  } else if (acao === 'aprovar' && ficha.estado === 'pendente') {
+    ficha.estado = ficha.tipo === 'despesa' ? 'aberta' : 'realizada';
+    if (ficha.tipo === 'entrada') ficha.efetivado = ficha.data;
+  } else if (acao === 'recusar' && ficha.estado === 'pendente') {
+    ficha.estado = 'recusada';
+  } else return false;
+  if (acao !== 'pagar') ficha.decisao = acao;
+  return true;
+}
+
+function consolidar(fichas) {
+  return meses.map((base, indice) => {
+    const doMes = fichas.filter(f => f.indice === indice);
+    const novas = doMes.filter(f => f.estado === 'realizada').map(f => [
+      f.efetivado, f.nome, f.categoria, f.tipo === 'entrada' ? f.valor : -f.valor
+    ]);
+    const contas = doMes.filter(f => f.estado === 'aberta').sort((a,b) => a.data-b.data)
+      .map(f => [f.data, f.nome, f.detalhe || f.categoria, f.valor, f.id]);
+    return { ...base, corte: Math.max(base.corte, ...novas.map(m => m[0])), contas,
+      movimentos: [...base.movimentos, ...novas].sort((a,b) => a[0]-b[0]) };
+  });
+}
+
+// Aceita o formato brasileiro com e sem separador de milhar.
+function lerCentavos(texto) {
+  const valor = texto.trim();
+  if (!/^(?:\d+|\d{1,3}(?:\.\d{3})+)(?:,\d{1,2})?$/.test(valor)) return null;
+  const [inteiros, fracao = ''] = valor.replaceAll('.', '').split(',');
+  const centavos = Number(inteiros) * 100 + Number(fracao.padEnd(2,'0'));
+  return Number.isSafeInteger(centavos) && centavos > 0 && centavos <= 99999999 ? centavos : null;
+}
+</script>
 <script>const get = id => document.getElementById(id);
 const moeda = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
 const reais = centavos => moeda.format(centavos / 100);
 const dia = numero => String(numero).padStart(2, '0');
-const titulos = { visao: 'Caderno de caixa', extrato: 'Extrato do mês', vencimentos: 'Vencimentos' };
+const titulos = { visao: 'Caderno de caixa', extrato: 'Extrato do mês', vencimentos: 'Vencimentos', aprovacoes: 'Mesa de aprovações' };
 let filtro = 'todos';
+let fichas = carregarFichas();
+const escapar = texto => String(texto).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+const mesAtual = () => Number(get('period').value);
+
 
 function tabela(itens, mes) {
   const linhas = itens.map(([data, descricao, categoria, valor]) => {
     const entrada = valor > 0;
     return `<tr><td class="when">${dia(data)} ${mes.sigla.toLowerCase()}</td>
-      <td class="desc">${descricao}</td><td class="category">${categoria}</td>
+      <td class="desc">${escapar(descricao)}</td><td class="category">${escapar(categoria)}</td>
       <td class="value ${entrada ? 'positive' : ''}">${entrada ? '+' : '−'} ${reais(Math.abs(valor))}</td></tr>`;
   }).join('');
   return `<table><caption class="sr">Movimentos de ${mes.nome} de 2026</caption>
@@ -259,12 +443,13 @@ function tabela(itens, mes) {
     <tbody>${linhas}</tbody></table>`;
 }
 
-function listaDeContas(mes) {
+function listaDeContas(mes, detalhada = false) {
   if (!mes.contas.length) return '<p class="empty">Todas as contas deste mês foram pagas.</p>';
-  return mes.contas.map(([data, nome, descricao, valor]) => `
+  return (detalhada ? mes.contas : mes.contas.slice(0, 3)).map(([data, nome, descricao, valor, id]) => `
     <div class="bill"><span class="ticket-date"><b>${dia(data)}</b><small>${mes.sigla}</small></span>
-    <span class="bill-name"><strong>${nome}</strong><small>${descricao}</small></span>
-    <span class="bill-amount">${reais(valor)}</span></div>`).join('');
+    <span class="bill-name"><strong>${escapar(nome)}</strong><small>${escapar(descricao)}</small></span>
+    <span class="bill-amount">${reais(valor)}</span>
+    ${detalhada ? '<button class="secondary pay" data-acao="pagar" data-ficha="' + id + '">Registrar pagamento</button>' : ''}</div>`).join('');
 }
 
 function grafico(mes, valores) {
@@ -286,8 +471,12 @@ function grafico(mes, valores) {
 
 function renderizar() {
   const indice = Number(get('period').value);
-  const mes = meses[indice];
-  const valores = caixa(indice);
+  const periodos = consolidar(fichas);
+  const mes = periodos[indice];
+  const valores = caixa(indice, periodos);
+  const doMes = fichas.filter(f => f.indice === indice);
+  const pendentes = doMes.filter(f => f.estado === 'pendente');
+  get('pending-nav').textContent = pendentes.length || '';
   const destino = location.hash.slice(1);
   const pagina = Object.hasOwn(titulos, destino) ? destino : 'visao';
   get('title').textContent = titulos[pagina];
@@ -299,7 +488,7 @@ function renderizar() {
   });
   const movimentos = [...mes.movimentos].reverse();
   if (pagina === 'visao') {
-    get('saldo').innerHTML = '<small>R$</small> ' + reais(valores.saldo).replace(/^R\$\s*/, '');
+    get('saldo').innerHTML = (valores.saldo < 0 ? '−' : '') + '<small>R$</small> ' + reais(Math.abs(valores.saldo)).replace(/^R\$\s*/, '');
     get('entradas').textContent = reais(valores.entradas);
     get('saidas').textContent = reais(valores.saidas);
     get('payable').textContent = reais(valores.aPagar);
@@ -310,18 +499,21 @@ function renderizar() {
     get('recent').innerHTML = tabela(movimentos.slice(0, 4), mes);
   } else if (pagina === 'extrato') {
     const filtrados = movimentos.filter(item => filtro === 'todos' || (filtro === 'entradas' ? item[3] > 0 : item[3] < 0));
+    resumoMensal(mes, valores);
     get('rows').textContent = filtrados.length + ' movimentos';
-    get('ledger').innerHTML = tabela(filtrados, mes);
+    get('ledger').innerHTML = filtrados.length ? tabela(filtrados, mes) : '<p class="empty">Nenhum movimento para este filtro.</p>';
     document.querySelectorAll('[data-filter]').forEach(botao => botao.setAttribute('aria-pressed', String(botao.dataset.filter === filtro)));
-  } else {
+  } else if (pagina === 'vencimentos') {
     get('due-total').textContent = reais(valores.aPagar);
     get('due-date').textContent = 'Posição em ' + dia(mes.corte) + ' de ' + mes.nome.toLowerCase() + ' de 2026';
-    get('due-details').innerHTML = listaDeContas(mes);
+    get('due-details').innerHTML = listaDeContas(mes, true);
+  } else {
+    mostrarRevisao(doMes, pendentes);
   }
   get('announcement').textContent = [titulos[pagina], mes.nome, pagina === 'extrato' ? get('rows').textContent : ''].filter(Boolean).join(', ');
 }
 
-get('period').addEventListener('change', renderizar);
+get('period').addEventListener('change', () => { get('feedback').hidden = true; renderizar(); });
 document.querySelectorAll('[data-filter]').forEach(botao => botao.addEventListener('click', () => {
   filtro = botao.dataset.filter;
   renderizar();
@@ -332,6 +524,150 @@ window.addEventListener('hashchange', () => {
     get('conteudo').focus({ preventScroll: true });
     window.scrollTo(0, 0);
   }
+});
+
+function resumoMensal(mes, valores) {
+  const contas = [['Saldo inicial', valores.abertura], ['Entradas', valores.entradas], ['Saídas', -valores.saidas], ['Saldo final', valores.saldo]];
+  get('reconcile').innerHTML = contas.map(([nome, valor]) => '<div><dt>' + nome + '</dt><dd>' + reais(valor) + '</dd></div>').join('');
+  const gastos = new Map();
+  for (const [, , categoria, valor] of mes.movimentos) {
+    if (valor < 0) gastos.set(categoria, (gastos.get(categoria) || 0) - valor);
+  }
+  get('breakdown').innerHTML = [...gastos].sort((a,b) => b[1]-a[1]).map(([nome, valor]) =>
+    '<li><span>' + escapar(nome) + '</span><b>' + reais(valor) + '</b><progress aria-label="' + escapar(nome) + '" max="' + valores.saidas + '" value="' + valor + '"></progress></li>').join('');
+}
+
+function mostrarRevisao(doMes, pendentes) {
+  get('review-total').textContent = reais(pendentes.reduce((soma,f) => soma + f.valor, 0));
+  get('review-count').textContent = pendentes.length === 1 ? '1 lançamento para revisar' : pendentes.length + ' lançamentos para revisar';
+  get('queue').innerHTML = pendentes.length ? pendentes.map(f => {
+    const tipo = f.tipo === 'entrada' ? 'Entrada' : 'Despesa';
+    const data = dia(f.data) + '/' + dia(f.indice + 9);
+    return '<article class="slip"><div class="slip-top"><span>' + tipo + ' · ' + escapar(f.categoria) + '</span><span>' +
+      (f.tipo === 'entrada' ? 'Recebimento ' : 'Vence em ') + data + '</span></div><h3>' + escapar(f.nome) +
+      '</h3><strong class="slip-value">' + reais(f.valor) + '</strong><div class="slip-tools"><button class="primary" data-acao="aprovar" data-ficha="' +
+      f.id + '">Aprovar</button><button class="secondary" data-acao="recusar" data-ficha="' + f.id + '">Recusar</button></div></article>';
+  }).join('') : '<p class="empty">Nenhum lançamento aguardando revisão neste mês.</p>';
+  const decisoes = doMes.filter(f => f.decisao);
+  get('history').innerHTML = decisoes.length ? decisoes.map(f =>
+    '<p class="history-line"><strong>' + escapar(f.nome) + '</strong><span>' + reais(f.valor) + ' · ' +
+    (f.decisao === 'recusar' ? 'Recusado' : 'Aprovado') + '</span></p>').join('') : '<p class="empty">Nenhuma decisão registrada neste mês.</p>';
+}
+
+function salvar(mensagem) {
+  try { sessionStorage.setItem(chaveDaSessao, JSON.stringify(fichas)); }
+  catch { mensagem += ' Alterações disponíveis até recarregar a página.'; }
+  renderizar();
+  get('feedback').textContent = mensagem;
+  get('feedback').hidden = false;
+}
+
+function configurarData(campo, data) {
+  const indice = mesAtual();
+  const prefixo = '2026-' + dia(indice + 9) + '-';
+  campo.min = prefixo + '01';
+  campo.max = prefixo + meses[indice].dias;
+  campo.value = prefixo + dia(data);
+}
+
+const form = get('entry-form');
+function opcoesDoTipo() {
+  const tipo = form.elements.tipo.value;
+  form.elements.categoria.replaceChildren(...categorias[tipo].map(nome => new Option(nome, nome)));
+  get('date-label').textContent = tipo === 'entrada' ? 'Recebimento' : 'Vencimento';
+}
+get('novo').addEventListener('click', () => {
+  form.reset();
+  get('entry-error').textContent = '';
+  opcoesDoTipo();
+  const mes = consolidar(fichas)[mesAtual()];
+  configurarData(form.elements.data, mes.corte);
+  get('entry-month').textContent = mes.nome.toLowerCase();
+  get('editor').showModal();
+  form.elements.descricao.focus();
+});
+form.querySelectorAll('[name=tipo]').forEach(input => input.addEventListener('change', opcoesDoTipo));
+document.querySelectorAll('.dismiss').forEach(botao => botao.addEventListener('click', () => botao.closest('dialog').close()));
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const campos = form.elements;
+  const valor = lerCentavos(campos.valor.value);
+  const nome = campos.descricao.value.trim();
+  if (valor === null || !nome) {
+    get('entry-error').textContent = !nome ? 'Descreva o lançamento.' : 'Informe um valor entre R$ 0,01 e R$ 999.999,99. Use vírgula para os centavos.';
+    (!nome ? campos.descricao : campos.valor).focus();
+    return;
+  }
+  fichas.push({ id: crypto.randomUUID(), indice: mesAtual(), tipo: campos.tipo.value, nome, detalhe: '',
+    categoria: campos.categoria.value, valor, data: Number(campos.data.value.slice(-2)), estado: 'pendente' });
+  get('editor').close();
+  location.hash = 'aprovacoes';
+  salvar('Lançamento enviado para aprovação.');
+});
+
+let confirmacao = null;
+function confirmar(acao, ficha) {
+  const pagamento = acao === 'pagar';
+  const textos = {
+    pagar: ['Registrar pagamento', 'Registrar'],
+    recusar: ['Recusar lançamento?', 'Recusar'],
+    reiniciar: ['Reiniciar a demonstração?', 'Reiniciar']
+  };
+  get('confirm-title').textContent = textos[acao][0];
+  get('confirm-ok').textContent = textos[acao][1];
+  get('confirm-message').textContent = ficha ? ficha.nome + ' · ' + reais(ficha.valor) :
+    'Volte aos exemplos iniciais. Os lançamentos e decisões que você simulou nesta aba serão descartados.';
+  const data = get('confirm-form').elements.pagamento;
+  get('payment-field').hidden = !pagamento;
+  data.disabled = !pagamento;
+  data.required = pagamento;
+  if (pagamento) configurarData(data, consolidar(fichas)[mesAtual()].corte);
+  confirmacao = { acao, id: ficha?.id };
+  get('confirm').showModal();
+}
+get('reset').addEventListener('click', () => confirmar('reiniciar'));
+get('confirm-form').addEventListener('submit', event => {
+  event.preventDefault();
+  if (!confirmacao) return;
+  const { acao, id } = confirmacao;
+  confirmacao = null;
+  get('confirm').close();
+  if (acao === 'reiniciar') {
+    fichas = fichasIniciais();
+    get('period').value = '2';
+    filtro = 'todos';
+    get('report').open = false;
+    get('decisions').open = false;
+    location.hash = 'visao';
+    salvar('Simulação reiniciada.');
+  } else if (mudarEstado(fichas, id, acao, Number(get('confirm-form').elements.pagamento.value.slice(-2)))) {
+    salvar(acao === 'pagar' ? 'Pagamento registrado no extrato e no saldo.' : 'Lançamento recusado. Decisão registrada no histórico.');
+  }
+});
+get('conteudo').addEventListener('click', event => {
+  const botao = event.target.closest('[data-acao]');
+  if (!botao) return;
+  const ficha = fichas.find(item => item.id === botao.dataset.ficha);
+  if (!ficha || ficha.indice !== mesAtual()) return;
+  if (botao.dataset.acao !== 'aprovar') return confirmar(botao.dataset.acao, ficha);
+  if (mudarEstado(fichas, ficha.id, 'aprovar')) {
+    salvar(ficha.tipo === 'entrada' ? 'Entrada aprovada e registrada no extrato.' : 'Despesa aprovada e disponível em Vencimentos.');
+  }
+});
+get('export').addEventListener('click', () => {
+  const indice = mesAtual();
+  const mes = consolidar(fichas)[indice];
+  const linhas = [['Data','Descrição','Categoria','Valor (R$)']];
+  for (const [data, descricao, categoria, valor] of [...mes.movimentos].reverse()) {
+    if ((filtro === 'entradas' && valor < 0) || (filtro === 'saidas' && valor > 0)) continue;
+    const texto = /^[=+@\-\t\r\n]/.test(descricao) ? "'" + descricao : descricao;
+    linhas.push([dia(data) + '/' + dia(indice + 9) + '/2026', texto, categoria, (valor / 100).toFixed(2).replace('.',',')]);
+  }
+  const csv = linhas.map(linha => linha.map(valor => '"' + valor.replaceAll('"','""') + '"').join(';')).join('\r\n');
+  const url = URL.createObjectURL(new Blob(['\uFEFF', csv], {type: 'text/csv;charset=utf-8'}));
+  const link = Object.assign(document.createElement('a'), { href: url, download: 'dobra-extrato-' + mes.sigla.toLowerCase() + '-' + filtro + '.csv' });
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
 });
 renderizar();
 </script>

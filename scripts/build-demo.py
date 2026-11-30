@@ -18,6 +18,6 @@ for index in range(20):
     faces.append(f'<polygon points="{points}" fill="{color}"/>')
 fold = '<svg viewBox="0 0 165 99">' + ''.join(faces) + '</svg>'
 html = (demo / 'layout.html').read_text()
-for tag, name in [('/* STYLE */', 'painel.css'), ('/* DATA */', 'movimentos.js'), ('/* APP */', 'painel.js')]:
+for tag, name in [('/* STYLE */', 'painel.css'), ('/* DATA */', 'movimentos.js'), ('/* OPERATIONS */', 'operacoes.js'), ('/* APP */', 'painel.js')]:
     html = html.replace(tag, (demo / name).read_text())
 (root / 'index.html').write_text(html.replace('<!-- FOLD -->', fold))
