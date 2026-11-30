@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#46253f">
+  <meta name="description" content="Explore o caixa, as movimentações e os vencimentos da Dobra, uma papelaria fictícia. Demonstração de controle financeiro da MATRIZ.">
+  <title>Dobra · Controle financeiro</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%2346253f'/%3E%3Cpath d='M7 30 18 8l2 22zm14 0L30 9l3 21z' fill='%23ffac75'/%3E%3C/svg%3E">
+  <style>/* STYLE */</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header><div class="wrap bar">
+  <div class="brand"><svg viewBox="0 0 42 42" aria-hidden="true"><path fill="#46253f" d="M1 33 14 5l4 28zM18 33 31 5l5 28z"/><path fill="#cf6137" d="m14 5 9 20-5 8zM31 5l10 23-5 5z"/></svg><strong>dobra</strong></div>
+  <nav aria-label="Painéis"><a href="#visao">Visão geral</a><a href="#extrato">Extrato</a><a href="#vencimentos">Vencimentos</a></nav>
+  <p class="credit"><i></i> Demo <b>MATRIZ</b></p>
+</div></header>
+<main id="conteudo" class="wrap" tabindex="-1">
+  <div class="heading">
+    <div><p class="eyebrow">DOBRA &nbsp;/&nbsp; OFICINA DE PAPEL</p><h1 id="title">Caderno de caixa</h1></div>
+    <label class="period"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v5m8-5v5"/></svg><span class="sr">Mês de referência</span><select id="period"><option value="0">Setembro 2026</option><option value="1">Outubro 2026</option><option value="2" selected>Novembro 2026</option></select></label>
+  </div>
+  <section id="visao" aria-label="Visão geral">
+    <div class="spread">
+      <article class="balance">
+        <div class="balance-head"><div><p class="over">Saldo em caixa</p><p class="amount" id="saldo"></p></div><div class="fold" aria-hidden="true"><!-- FOLD --></div></div>
+        <figure><figcaption>Evolução do saldo <span id="intervalo"></span></figcaption><div id="chart"></div></figure>
+        <div class="totals"><div><span><i class="dot in"></i>Entradas</span><strong id="entradas"></strong></div><div><span><i class="dot out"></i>Saídas</span><strong id="saidas"></strong></div></div>
+      </article>
+      <aside class="ticket"><div class="ticket-tab" aria-hidden="true"></div>
+        <div class="ticket-head"><h2>Contas a pagar</h2><span id="count" class="count"></span></div>
+        <div id="bills"></div>
+        <div class="stub"><span>Total em aberto</span><strong id="payable"></strong></div>
+      </aside>
+    </div>
+    <section class="movements"><div class="section-head"><h2>Últimos movimentos</h2><a class="text-link" href="#extrato">Ver extrato</a></div><div id="recent"></div></section>
+  </section>
+  <section id="extrato" hidden aria-label="Extrato do mês"><div class="section-head"><div class="filters" aria-label="Filtrar movimentos"><button data-filter="todos">Todos</button><button data-filter="entradas">Entradas</button><button data-filter="saidas">Saídas</button></div><span class="meta" id="rows"></span></div><div id="ledger"></div></section>
+  <section id="vencimentos" hidden aria-label="Contas a vencer"><div class="due-layout"><div class="due-summary"><p class="over">Total em aberto</p><strong id="due-total"></strong><p id="due-date"></p></div><div id="due-details"></div></div></section>
+  <p id="announcement" class="sr" role="status"></p>
+  <noscript>Ative o JavaScript para explorar os meses e as movimentações desta demonstração.</noscript>
+</main>
+<footer class="wrap"><span>Dobra · Oficina de papel</span><span>Demonstração MATRIZ com dados fictícios</span></footer>
+<script>/* DATA */</script>
+<script>/* APP */</script>
+</body></html>
