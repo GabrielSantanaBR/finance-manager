@@ -1,4 +1,4 @@
-name: Dobra · demonstração financeira
+name: Sistema Financeiro MATRIZ · demonstração
 on:
   push:
     branches: [main]
@@ -23,16 +23,23 @@ jobs:
           persist-credentials: false
       - name: Conferir a página portátil
         run: |
+          node --test tests/demo.test.cjs
           python3 scripts/build-demo.py
           git diff --exit-code -- index.html
+      - name: Capturar a visão geral para o portfólio
+        run: |
+          google-chrome --headless --no-sandbox --disable-dev-shm-usage --hide-scrollbars \
+            --window-size=1440,900 --virtual-time-budget=2500 \
+            --screenshot="$RUNNER_TEMP/capa-sistema-financeiro.png" "file://$GITHUB_WORKSPACE/index.html"
+          test -s "$RUNNER_TEMP/capa-sistema-financeiro.png"
       - uses: actions/checkout@v4
         with:
           ref: gh-pages
           path: publicacao
       - name: Atualizar arquivos estáticos
         run: |
-          cp index.html docs/capa-dobra.jpg publicacao/
-          git -C publicacao add -- index.html capa-dobra.jpg
+          cp index.html "$RUNNER_TEMP/capa-sistema-financeiro.png" publicacao/
+          git -C publicacao add -- index.html capa-sistema-financeiro.png
           if ! git -C publicacao diff --cached --quiet; then
             git -C publicacao config user.name 'github-actions[bot]'
             git -C publicacao config user.email '41898282+github-actions[bot]@users.noreply.github.com'

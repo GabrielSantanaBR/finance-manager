@@ -1,10 +1,12 @@
-# Dobra · Caderno de caixa
+# Sistema Financeiro MATRIZ
 
-Demonstração de controle financeiro da MATRIZ para uma papelaria fictícia. A visão geral reúne saldo, entradas, saídas e contas em aberto. O visitante pode enviar lançamentos para revisão, aprovar ou recusar pedidos e registrar pagamentos. O extrato reúne três meses, filtros, resumo por categoria e download em CSV. As simulações ficam na aba e podem ser reiniciadas pelo rodapé.
+[Demonstração no GitHub Pages](https://gabrielsantanabr.github.io/finance-manager/)
 
-![Visão geral do Caderno de caixa da Dobra](docs/capa-dobra.jpg)
+Use os dados fictícios da Papelaria Aurora para lançar e revisar receitas e despesas, pagar contas e acompanhar o saldo. O extrato permite combinar busca, categoria, tipo e ordenação e exportar o resultado em CSV. Em **Relatórios**, compare os três meses e consulte a composição das despesas. As alterações ficam na aba e podem ser reiniciadas no rodapé.
 
-Baixe o [painel em HTML](index.html?raw=1) e abra o arquivo em qualquer navegador moderno. Todos os dados, estilos e interações estão no arquivo. A [capa de portfólio](docs/capa-dobra.jpg) foi capturada da demonstração.
+![Visão geral do Sistema Financeiro MATRIZ](https://gabrielsantanabr.github.io/finance-manager/capa-sistema-financeiro.png)
+
+O [painel em HTML](index.html?raw=1) também funciona como arquivo independente. A publicação gera a capa diretamente da visão geral.
 
 ## Atualizar o painel
 

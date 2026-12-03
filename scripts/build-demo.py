@@ -1,23 +1,22 @@
-"""Gera a página portátil da demonstração, sem dependências."""
+"""Monta o HTML portátil usado pela demonstração e pelo painel Django."""
+import base64
 from pathlib import Path
-from math import cos, sin, radians
 
 root = Path(__file__).resolve().parents[1]
-demo = root / 'demo'
-# Leque sanfonado de papel: faces alternadas e vincos da mesma dobra.
-faces = []
-pivot = (83, 90)
-for index in range(20):
-    ends = []
-    for edge in (index, index + 1):
-        angle = radians(197 + edge * 6.6)
-        radius = 83 if edge % 2 == 0 else 70
-        ends.append((pivot[0] + radius * cos(angle), pivot[1] + radius * sin(angle)))
-    points = ' '.join(f'{x:.2f},{y:.2f}' for x, y in [pivot, *ends])
-    color = ('#ffc29a', '#cf754b')[index % 2]
-    faces.append(f'<polygon points="{points}" fill="{color}"/>')
-fold = '<svg viewBox="0 0 165 99">' + ''.join(faces) + '</svg>'
-html = (demo / 'layout.html').read_text()
-for tag, name in [('/* STYLE */', 'painel.css'), ('/* DATA */', 'movimentos.js'), ('/* OPERATIONS */', 'operacoes.js'), ('/* APP */', 'painel.js')]:
-    html = html.replace(tag, (demo / name).read_text())
-(root / 'index.html').write_text(html.replace('<!-- FOLD -->', fold))
+demo = root / "demo"
+html = (demo / "layout.html").read_text()
+for marker, name in {
+    "/* STYLE */": "painel.css",
+    "/* DATA */": "movimentos.js",
+    "/* OPERATIONS */": "operacoes.js",
+    "/* APP */": "painel.js",
+}.items():
+    html = html.replace(marker, (demo / name).read_text())
+for marker, name, mime in [
+    ("BRAND_IMAGE", "matriz.webp", "image/webp"),
+    ("DISPLAY_FONT", "space-grotesk-600.woff2", "font/woff2"),
+]:
+    encoded = base64.b64encode((demo / "brand" / name).read_bytes()).decode("ascii")
+    html = html.replace(marker, f"data:{mime};base64,{encoded}")
+html = html.replace("/* FONT_LICENSE */", "/* " + (demo / "brand/space-grotesk-OFL.txt").read_text() + " */")
+(root / "index.html").write_text(html)

@@ -75,3 +75,27 @@ function lerCentavos(texto) {
   const centavos = Number(inteiros) * 100 + Number(fracao.padEnd(2,'0'));
   return Number.isSafeInteger(centavos) && centavos > 0 && centavos <= 99999999 ? centavos : null;
 }
+
+function selecionarMovimentos(movimentos, tipo, busca, categoria, ordem) {
+  const normalizar = texto => texto.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+  const termos = normalizar(busca.trim()).split(/\s+/).filter(Boolean);
+  const resultado = movimentos.filter(([, descricao, grupo, valor]) => {
+    const texto = normalizar(descricao + ' ' + grupo);
+    return (tipo === 'todos' || (tipo === 'entradas' ? valor > 0 : valor < 0))
+      && (!categoria || categoria === grupo) && termos.every(termo => texto.includes(termo));
+  });
+  if (ordem === 'antigo') return resultado;
+  resultado.reverse();
+  if (ordem === 'valor') resultado.sort((a, b) => Math.abs(b[3]) - Math.abs(a[3]));
+  return resultado;
+}
+
+function editarPendente(fichas, id, alteracoes) {
+  const ficha = fichas.find(item => item.id === id);
+  if (!ficha || ficha.estado !== 'pendente') return false;
+  const { nome, valor, data, tipo, categoria } = alteracoes;
+  const revisada = { ...ficha, nome, valor, data, tipo, categoria };
+  if (!fichaValida(revisada)) return false;
+  Object.assign(ficha, revisada);
+  return true;
+}
